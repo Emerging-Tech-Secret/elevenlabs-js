@@ -16,7 +16,6 @@ export * from "./AdditionalFormats";
 export * from "./AgentBan";
 export * from "./AgentCallLimits";
 export * from "./AgentConfig";
-export * from "./AgentConfigDbModel";
 export * from "./AgentConfigOverride";
 export * from "./AgentConfigOverrideConfig";
 export * from "./AgentMetadataResponseModel";
