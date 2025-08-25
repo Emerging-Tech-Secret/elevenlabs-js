@@ -11,6 +11,7 @@ import * as errors from "../../../../errors/index";
 import { Conversations } from "../resources/conversations/client/Client";
 import { Twilio } from "../resources/twilio/client/Client";
 import { Agents } from "../resources/agents/client/Client";
+import { Tests } from "../resources/tests/client/Client";
 import { PhoneNumbers } from "../resources/phoneNumbers/client/Client";
 import { LlmUsage } from "../resources/llmUsage/client/Client";
 import { KnowledgeBase } from "../resources/knowledgeBase/client/Client";
@@ -52,6 +53,7 @@ export class ConversationalAi {
     protected _conversations: Conversations | undefined;
     protected _twilio: Twilio | undefined;
     protected _agents: Agents | undefined;
+    protected _tests: Tests | undefined;
     protected _phoneNumbers: PhoneNumbers | undefined;
     protected _llmUsage: LlmUsage | undefined;
     protected _knowledgeBase: KnowledgeBase | undefined;
@@ -77,6 +79,10 @@ export class ConversationalAi {
 
     public get agents(): Agents {
         return (this._agents ??= new Agents(this._options));
+    }
+
+    public get tests(): Tests {
+        return (this._tests ??= new Tests(this._options));
     }
 
     public get phoneNumbers(): PhoneNumbers {
